@@ -1,0 +1,59 @@
+#账户系统API
+```js
+所有接口都会返回 err_code和err_msg字段，当err_code!=0表示请求异常，输出err_msg信息
+```
+
+##积分商城
+baseurl = http://account.api.kuncloud.cn/index.php/Api/
+###登录
+```js
+request('Member/login', {user, psw}){
+	return { 
+        id: int,       		//用户唯一id
+        openid: string, 	//wechat openid 
+        phone: string,  	//手机号码  
+        name: string,   	//姓名
+        avatar: string, 	//头像
+        pid: int,  			//店员id  
+        mobile: string,		//手机型号  编码来自屏险  
+        gender: int, 		//性别 0 男 1 女  
+        birthday: string,	//出生日期 时间戳       
+        province: string,	//省
+        city: string,		//市
+        district: string,	//区
+        address: string,	//详细地址
+        tagids: [],      	//标签  
+        remark: string,   	//备注  
+        jf: int,				//积分
+    }
+}
+```
+###注册
+```js
+request('Member/reg', {username, openid, pid, phone}){
+	return {
+		err_code,
+		err_msg
+	}
+}
+```
+###更新
+```js
+request('Member/update', {要修改的字段}){
+	return {
+		err_code,
+		err_msg
+	}
+}
+```
+
+###积分变更
+```js
+var url = '/jfsc/index.php/Api/Jf/gain'
+request(url, {title, jf, pid, uid}){
+	return {
+		err_code,
+		err_msg
+	}
+}
+```
