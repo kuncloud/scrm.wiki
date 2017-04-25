@@ -5,6 +5,7 @@
 
 ##积分商城
 baseurl = http://account.api.kuncloud.cn/index.php/Api/
+
 ###登录
 ```js
 request('Member/login', {user, psw}){
@@ -30,7 +31,7 @@ request('Member/login', {user, psw}){
 ```
 ###注册
 ```js
-request('Member/reg', {username, openid, pid, phone}){
+request('Member/reg', {username, openid, pid, phone, cid}){
 	return {
 		err_code,
 		err_msg
@@ -47,9 +48,18 @@ request('Member/update', {要修改的字段}){
 }
 ```
 
+###获取会员
+```js
+request('Member/lists', {pid(店员id), page(页码，默认1，每页10条数据)}){
+	return {
+		lists: []
+	}
+}
+```
+
 ###积分变更
 ```js
-var url = '/jfsc/index.php/Api/Jf/gain'
+var url = 'https://portshock.cn/jfsc/index.php/Api/Jf/gain'
 request(url, {title, jf, pid, uid}){
 	return {
 		err_code,
