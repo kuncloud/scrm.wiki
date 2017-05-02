@@ -12,8 +12,9 @@ request('Member/login', {user, psw}){
 	return { 
         id: int,       		//用户唯一id
         openid: string, 	//wechat openid 
-        phone: string,  	//手机号码  
-        name: string,   	//姓名
+        phone: string,  	//手机号码
+        nickname: string,	//微信昵称
+        username: string,	//姓名
         avatar: string, 	//头像
         pid: int,  			//店员id  
         mobile: string,		//手机型号  编码来自屏险  
@@ -31,7 +32,7 @@ request('Member/login', {user, psw}){
 ```
 ###注册
 ```js
-request('Member/reg', {username, openid, pid, phone, cid}){
+request('Member/reg', {nickname, username, openid, pid, phone, cid, sid}){
 	return {
 		err_code,
 		err_msg
@@ -51,6 +52,23 @@ request('Member/update', {要修改的字段}){
 ###获取会员
 ```js
 request('Member/lists', {pid(店员id), page(页码，默认1，每页10条数据)}){
+	return {
+		lists: []
+	}
+}
+```
+
+###通讯录查询
+```js
+request('Member/search', 
+	{
+		cid(公司id，必须),
+		sid(门店id),
+		uid(用户id),
+		tag(标签id),
+		key(关键字搜索：微信号，姓名，手机号),
+		page(页码，默认1，每页10条数据)
+	}){
 	return {
 		lists: []
 	}
