@@ -41,7 +41,7 @@ request('Member/reg', {nickname, username, openid, pid, phone, cid, sid}){
 ```
 ###用户信息
 ```js
-request('Member/reg', {id}){
+request('Member/info', {id}){
 	return {
 		err_code,
 		err_msg,
