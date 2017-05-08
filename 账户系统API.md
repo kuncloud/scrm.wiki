@@ -39,6 +39,16 @@ request('Member/reg', {nickname, username, openid, pid, phone, cid, sid}){
 	}
 }
 ```
+###用户信息
+```js
+request('Member/reg', {id}){
+	return {
+		err_code,
+		err_msg,
+		info
+	}
+}
+```
 ###更新
 ```js
 request('Member/update', {要修改的字段}){
