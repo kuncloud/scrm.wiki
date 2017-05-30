@@ -88,7 +88,8 @@ request('Member/search',
 
 ###积分变更,店员给会员增加积分
 ```js
-var url = 'https://portshock.cn/jfsc/index.php/Api/Jf/gain'
+测试 var url = 'https://portshock.cn/jfsc/index.php/Api/Jf/gain'
+正式 var url = 'http://vip.kuncloud.cn/index.php/Api//Jf/gain'
 request(url, {title(增加说明), jf(积分), pid(店员id), uid(会员id)}){
 	return {
 		err_code,
