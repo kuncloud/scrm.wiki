@@ -32,7 +32,16 @@ request('Member/login', {user, psw}){
 ```
 ###注册
 ```js
-request('Member/reg', {nickname, username, openid, pid, phone, cid, sid}){
+request('Member/reg', 
+	{
+		nickname,
+		username(必须),
+		openid(必须且唯一),
+		pid(必须),
+		phone(必须且唯一),
+		cid(必须),
+		sid(必须)
+	}){
 	return {
 		err_code,
 		err_msg
