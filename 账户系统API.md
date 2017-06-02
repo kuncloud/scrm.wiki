@@ -95,6 +95,40 @@ request('Member/search',
 }
 ```
 
+###转消费
+```js
+request('Member/cons', 
+	{
+		cid(公司id，必须),
+		sid(门店id，必须),
+		pid(店员id，必须),
+		phone(手机号，必须),
+		cons(消费额，必须)
+	})
+}
+```
+
+###查积分
+```js
+request('Member/jf', 
+	{
+		openid
+	})
+}
+```
+
+###转移会员
+```js
+request('Member/trans', 
+	{
+		from(转移前的pid，必须),
+		to(转移后的pid，必须),
+		tagid(要转移的tagid，可选),
+		id(会员id，可选)
+	})
+}
+```
+
 ###积分变更,店员给会员增加积分
 ```js
 测试 var url = 'https://portshock.cn/jfsc/index.php/Api/Jf/gain'
