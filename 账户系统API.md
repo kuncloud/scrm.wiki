@@ -86,6 +86,9 @@ request('Member/search',
 		pid(店员id),
 		uid(用户id),
 		tag(标签id),
+                from(起始时间),
+                to(结束时间),
+                rt(1 表示返回个数，默认0表示返回列表)
 		key(关键字搜索：微信号，姓名，手机号),
 		page(页码，默认1，每页10条数据)
 	}){
