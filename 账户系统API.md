@@ -6,6 +6,10 @@
 ##积分商城
 baseurl = http://account.api.kuncloud.cn/index.php/Api/
 
+
+特别注意：  
+会员信息的生日字段britheday：查询返回的是unix时间戳（秒），修改需要传‘2009-1-1’的格式字符串
+
 ###登录
 ```js
 request('Member/login', {user, psw}){
