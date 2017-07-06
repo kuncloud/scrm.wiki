@@ -52,9 +52,29 @@ request('Member/reg',
 	}
 }
 ```
+###新扫码注册
+```js
+request('Member/regist', 
+	{
+		nickname,
+		username(必须),
+		openid(必须且唯一),
+		pid(必须),
+		phone(必须且唯一),
+		cid(必须),
+		sid(必须)
+	}){
+	return {
+		err_code(0-正常， 1已注册用户),
+info(用户信息),
+		err_msg
+	}
+}
+```
+
 ###用户信息
 ```js
-request('Member/info', {id}){
+request('Member/info', {id, openid, cid}){
 	return {
 		err_code,
 		err_msg,
